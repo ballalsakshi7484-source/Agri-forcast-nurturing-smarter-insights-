@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fertilizer Recommendation</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='cropFertilizer.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-overlay"></div>
+    
+    <div class="container">
+        <header>
+            <h1>Agri<span>Fertilizer</span></h1>
+            <p>Recommend optimal nutrient composition</p>
+        </header>
+
+        <form action="{{ url_for('cropFertilizer_bp.predict') }}" method="POST">
+            <div class="form-grid">
+                <div class="input-group">
+                    <label>Temperature (°C)</label>
+                    <input type="number" name="temperature" step="0.1" placeholder="e.g. 24.5" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Water Content (VWC)</label>
+                    <input type="number" name="moisture" step="0.01" placeholder="e.g. 0.25" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Rainfall (mm)</label>
+                    <input type="number" name="rainfall" placeholder="e.g. 120" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Soil pH</label>
+                    <input type="number" name="ph" step="0.1" placeholder="0 - 14" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Nitrogen (N)</label>
+                    <input type="number" name="n" placeholder="kg/ha" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Phosphorus (P)</label>
+                    <input type="number" name="p" placeholder="kg/ha" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Potassium (K)</label>
+                    <input type="number" name="k" placeholder="kg/ha" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Organic Carbon (%)</label>
+                    <input type="number" name="carbon" step="0.01" placeholder="e.g. 1.2" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Soil Type</label>
+                    <select name="soil" required>
+                        <option value="" disabled selected>Select Soil Type</option>
+                        {% if Soil %}
+                        {% for soil in Soil %}
+                        <option value="{{ soil }}">{{ soil }}</option>
+                        {% endfor %}
+                        {% else %}
+                        <option>No soil passed from Flask</option>
+                        {% endif %}
+                        </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Crop Category</label>
+                    <select name="crop" required>
+                    <option value="" disabled selected>Select Crop</option>
+                        {% if CropsUsed %}
+                        {% for crops in CropsUsed %}
+                        <option value="{{ crops }}">{{ crops }}</option>
+                        {% endfor %}
+                        {% else %}
+                        <option>No crop passed from Flask</option>
+                        {% endif %}
+                        </select>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">Get Recommendation</button>
+        </form>
+        {% if prediction_text %}
+        <div class="prediction-result" style="margin-top: 20px; text-align: center;">
+        <h2 style="color: #eef2ee;">{{ prediction_text }}</h2>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agri Forecast </title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <div class="background-wrapper">
+        <div class="blob shape-1"></div>
+        <div class="blob shape-2"></div>
+        <div class="blob shape-3"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">Agri Forecast</div>
+        
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="hero-tag">✨ Advanced ML Multi-Modal</div>
+            <h1>Nurturing the harvest with <br><span class="text-gradient">Smarter Insights</span></h1>
+            <p class="hero-subtext">Optimizing the agricultural lifecycle through precision data and predictive intelligence.</p>
+        </section>
+
+        <section class="grid-container">
+            <div class="bento-grid">
+                
+                <a href="{{ url_for('crop_recommendation') }}" style="text-decoration: none; color: inherit;">
+                <div class="bento-card tall">
+                    <div class="card-icon">🌱</div>
+                    <h3>Crop Recommendation</h3>
+                    <p>Machine learning that pairs your soil profile with the perfect seed for maximum success.</p>
+                </div>
+                </a>
+                
+                <a href="{{ url_for('crop_fertilizer') }}" style="text-decoration: none; color: inherit;">
+                <div class="bento-card">
+                    <div class="card-icon">🧪</div>
+                    <h3>Fertilizer Recommendation</h3>
+                    <p>Precision nutrient analysis to optimize soil health and reduce waste.</p>
+                </div>
+                </a>
+
+                <a href="{{ url_for('crop_yeild') }}" style="text-decoration: none; color: inherit;">
+                <div class="bento-card">
+                    <div class="card-icon">📉</div>
+                    <h3>Crop Yield Prediction</h3>
+                    <p>Advanced regression models to forecast harvest tonnage accurately.</p>
+                </div>
+                </a>
+
+                <a href="{{ url_for('crop_price') }}" style="text-decoration: none; color: inherit;">
+                <div class="bento-card wide">
+                    <div class="card-icon">💰</div>
+                    <h3>Crop Price Prediction</h3>
+                    <p>Real-time market trend analysis to help you sell at the peak window.</p>
+                </div>
+                </a>
+           
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>

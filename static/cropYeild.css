@@ -1,0 +1,164 @@
+
+:root {
+    --primary-green: #2ecc71;
+    --dark-green: #27ae60;
+    --glass: rgba(255, 255, 255, 0.12);
+    --text-color: #ffffff;
+    --input-bg: rgba(255, 255, 255, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), 
+                url('https://thumbs.dreamstime.com/b/technology-farming-precision-farming-system-uses-artificial-intelligence-to-optimize-crop-yields-technology-farming-302937103.jpg?w=992');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+.container {
+    background: var(--glass);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: 40px;
+    width: 100%;
+    max-width: 900px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+    color: var(--text-color);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+h1 {
+    font-size: 2.5rem;
+    color: var(--primary-green);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+header p {
+    font-weight: 300;
+    opacity: 0.9;
+}
+
+
+.form-section {
+    border: none;
+    margin-bottom: 35px;
+}
+
+.section-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    padding-bottom: 5px;
+    color: var(--primary-green);
+    border-bottom: 2px solid var(--primary-green);
+    display: inline-block;
+    letter-spacing: 1px;
+}
+
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.input-box {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    margin-bottom: 8px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #efefef;
+}
+
+input, select {
+    padding: 12px 15px;
+    border-radius: 10px;
+    background: var(--input-bg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+
+select option {
+    background: #1e272e;
+    color: white;
+}
+
+input:focus, select:focus {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: var(--primary-green);
+    transform: translateY(-2px);
+}
+
+
+.btn-container {
+    text-align: center;
+    margin-top: 20px;
+}
+
+button {
+    padding: 16px 50px;
+    background: var(--primary-green);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3);
+}
+
+button:hover {
+    background: var(--dark-green);
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(46, 204, 113, 0.5);
+}
+
+
+#result {
+    margin-top: 30px;
+    padding: 25px;
+    border-radius: 15px;
+    background: rgba(46, 204, 113, 0.15);
+    display: none;
+    text-align: center;
+    border: 1px solid var(--primary-green);
+    animation: slideUp 0.5s ease-out;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive tweaks */
+@media (max-width: 480px) {
+    .container { padding: 20px; }
+    h1 { font-size: 2rem; }
+}

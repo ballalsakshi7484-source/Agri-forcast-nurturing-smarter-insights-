@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriPrice | Crop Price Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='cropPrice.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="overlay"></div>
+    
+    <div class="container">
+        <header>
+            <h1>Agri<span>Price</span></h1>
+            <p>Predict Future Market Trends & Commodity Rates</p>
+        </header>
+
+        <form action="{{ url_for('cropPrice_bp.predict') }}" method="POST">
+            <div class="form-section">
+                <h3><i class="icon">📍</i> Location & Commodity</h3>
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label>State</label>
+                        <select name="state" required>
+                        <option value="" disabled selected>Select State</option>
+                        {% if states %}
+                        {% for state in states %}
+                        <option value="{{ state }}">{{ state }}</option>
+                        {% endfor %}
+                        {% else %}
+                        <option>No states passed from Flask</option>
+                        {% endif %}
+                        </select>
+                        </div>
+    
+                    <div class="input-group">
+                        <label>District</label>
+                        <input type="text" name="district" placeholder="e.g. Nashik" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Market (Mandi)</label>
+                        <input type="text" name="market" placeholder="e.g. Lasalgaon" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Commodity</label>
+                        <select name="commodity" required>
+                        <option value="" disabled selected>Select Commodity</option>
+                        {% if commodities %}
+                        {% for commodity in commodities %}
+                        <option value="{{ commodity }}">{{ commodity }}</option>
+                        {% endfor %}
+                        {% else %}
+                        <option>No commodity passed from Flask</option>
+                        {% endif %}
+                        </select>
+                        </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3><i class="icon">📅</i> Prediction Date</h3>
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label>Year</label>
+                        <input type="number" name="year" min="2019" max="2030" placeholder="2026" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Month</label>
+                        <select required name="month">
+                            <option value="" disabled selected>Select Month</option>
+                            <option value="1">January</option>
+                            <option value="2">February</option>
+                            <option value="3">March</option>
+                            <option value="4">April</option>
+                            <option value="5">May</option>
+                            <option value="6">June</option>
+                            <option value="7">July</option>
+                            <option value="8">August</option>
+                            <option value="9">September</option>
+                            <option value="10">October</option>
+                            <option value="11">November</option>
+                            <option value="12">December</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Day of Month</label>
+                        <input type="number" name="day" min="1" max="31" placeholder="1-31" required>
+                    </div>
+                </div>
+            </div>
+            <div class="input-group">
+    <label>Previous Price (price_lag_1)</label>
+    <input type="number" 
+           name="price_lag_1" 
+           placeholder="Enter Previous Price"
+           required>
+</div>
+
+            <div class="btn-container">
+                <button type="submit" class="predict-btn">Predict Yeild</button>
+            </div>
+        </form>
+        {% if prediction_text %}
+<div class="prediction-result" style="margin-top: 20px; text-align: center;">
+    <h2 style="color: #eef2ee;">{{ prediction_text }}</h2>
+</div>
+{% endif %}
+    </div>
+</body>
+</html>

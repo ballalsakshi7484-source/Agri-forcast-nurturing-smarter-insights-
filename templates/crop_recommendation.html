@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Recommendation</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='cropRecommendation.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Agri<span>Crop</span></h1>
+            <p>Identify optimal crop varieties on local ecology</p>
+        </header>
+        
+        <form action="{{ url_for('cropRecomm_bp.predict') }}" method="POST">
+            <div class="input-group">
+                <label>Nitrogen (N)</label>
+                <input type="number" name="nitrogen" placeholder="e.g. 90" required>
+            </div>
+
+            <div class="input-group">
+                <label>Phosphorus (P)</label>
+                <input type="number" name="phosphorus" placeholder="e.g. 42" required>
+            </div>
+
+            <div class="input-group">
+                <label>Potassium (K)</label>
+                <input type="number" name="potassium" placeholder="e.g. 43" required>
+            </div>
+
+            <div class="input-group">
+                <label>Soil pH</label>
+                <input type="number" name="ph" step="0.01" placeholder="e.g. 6.5" required>
+            </div>
+
+            <div class="input-group">
+                <label>Rainfall (mm)</label>
+                <input type="number" name="rainfall" placeholder="e.g. 202" required>
+            </div>
+
+            <div class="input-group">
+                <label>Temperature (°C)</label>
+                <input type="number" name="temperature" step="0.1" placeholder="e.g. 20.8" required>
+            </div>
+
+            <button type="submit">Get Recommendation</button>
+        </form>
+        {% if prediction_text %}
+        <div class="prediction-result" style="margin-top: 20px; text-align: center;">
+            <h2 style="color: #eef2ee;">{{ prediction_text }}</h2>
+        </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>

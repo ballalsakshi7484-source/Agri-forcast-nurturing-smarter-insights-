@@ -1,0 +1,139 @@
+:root {
+    --primary-green: #22c55e;
+    --accent-blue: #3b82f6;
+    --text-dark: #0f172a;
+    --glass: rgba(255, 255, 255, 0.4);
+    --border: rgba(255, 255, 255, 0.5);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+
+.background-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    overflow: hidden;
+    
+    
+    background: linear-gradient(rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.4)), 
+                url('https://images.unsplash.com/photo-1495107334309-fcf20504a5ab?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8ZmFybSUyMGJhY2tncm91bmR8ZW58MHx8MHx8fDA%3D');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.5; 
+    animation: float 20s infinite alternate ease-in-out;
+    z-index: 0; 
+}
+
+.shape-1 { width: 500px; height: 500px; background: #86efac; top: -10%; left: 10%; }
+.shape-2 { width: 600px; height: 600px; background: #93c5fd; bottom: -10%; right: 5%; animation-delay: -5s; }
+.shape-3 { width: 400px; height: 400px; background: #fde047; top: 30%; left: 30%; opacity: 0.3; }
+
+@keyframes float {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(120px, 80px) scale(1.1); }
+}
+
+
+.navbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 50px 8%;
+}
+
+.logo { font-size: 1.6rem; font-weight: 800; color: var(--text-dark); }
+.logo span { color: var(--primary-green); }
+
+.launch-btn {
+    background: var(--text-dark); color: white;
+    padding: 12px 28px; border: none; border-radius: 50px;
+    font-weight: 600; cursor: pointer; transition: 0.3s;
+}
+
+.launch-btn:hover { transform: scale(1.05); }
+
+
+.hero {
+    text-align: center; padding: 80px 10%;
+    max-width: 1200px; margin: auto;
+}
+
+.hero-tag {
+    background: white; display: inline-block;
+    padding: 8px 18px; border-radius: 50px;
+    font-size: 0.85rem; font-weight: 700;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    margin-bottom: 25px;
+}
+
+h1 { font-size: 4.5rem; line-height: 1.1; margin-bottom: 25px; font-weight: 800; }
+.text-gradient {
+    background: linear-gradient(90deg, #075724, #0c3897);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-subtext { font-size: 1.2rem; color: #000000; margin-bottom: 40px; }
+
+.primary-btn {
+    background: var(--primary-green); color: white;
+    padding: 18px 40px; border-radius: 14px; border: none;
+    font-size: 1rem; font-weight: 700; cursor: pointer;
+    box-shadow: 0 10px 25px rgba(34, 197, 94, 0.3);
+    margin-right: 15px;
+}
+
+.secondary-btn {
+    background: white; color: var(--text-dark);
+    padding: 18px 40px; border-radius: 14px; border: 1px solid #e2e8f0;
+    font-size: 1rem; font-weight: 700; cursor: pointer;
+}
+
+
+.grid-container { padding: 40px 8% 100px; }
+.bento-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 280px);
+    gap: 24px;
+}
+
+.bento-card {
+    background: var(--glass);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid var(--border);
+    padding: 40px;
+    border-radius: 32px;
+    transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex; flex-direction: column; justify-content: center;
+}
+
+.tall { grid-row: span 2; background: white; border-color: var(--primary-green); }
+.wide { grid-column: span 2; }
+
+.bento-card:hover { 
+    transform: translateY(-12px) scale(1.02); 
+    background: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.05);
+}
+
+.card-icon { font-size: 2.8rem; margin-bottom: 20px; }
+h3 { font-size: 1.6rem; margin-bottom: 12px; font-weight: 700; }
+p { color: #475569; font-size: 1rem; }
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .bento-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+    .tall, .wide { grid-column: auto; grid-row: auto; }
+    h1 { font-size: 3rem; }
+}
